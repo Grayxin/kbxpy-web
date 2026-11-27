@@ -98,15 +98,30 @@ export class PropEntity {
 
     if (type === 'horse') {
       this.mc = lib.createMovieClip(1645);
-      if (this.mc) this.mc.gotoAndStop('idle');
+      if (this.mc) {
+        // Pin spring-animal body (sp1642, 7 animal variants) to frame 0 (cat) and rider (sp1635) to frame 0
+        this.mc.setSubClipFrame(1642, 0);
+        this.mc.setSubClipFrame(1635, 0);
+        this.mc.gotoAndStop('idle');
+      }
     } else if (type === 'medkit') {
       this.mc = lib.createMovieClip(1731);
+      if (this.mc) this.mc.gotoAndStop('on');
     } else if (type === 'bball' || type === 'soccerball') {
       this.mc = lib.createMovieClip(1717);
-      if (this.mc) this.mc.gotoAndStop('stand');
+      if (this.mc) {
+        // Pin ball variant (sp1558): 0 = basketball, 1 = soccer ball
+        this.mc.setSubClipFrame(1558, type === 'bball' ? 0 : 1);
+        this.mc.gotoAndStop('stand');
+      }
     } else {
       this.mc = lib.createMovieClip(1663);
-      if (this.mc) this.mc.gotoAndStop('stand');
+      if (this.mc) {
+        // Pin object skin (sp1655, 0-based): 0=trash, 4=propane tank, 5=lawn mower
+        const skinFrame = type === 'propane' ? 4 : (type === 'mower' ? 5 : 0);
+        this.mc.setSubClipFrame(1655, skinFrame);
+        this.mc.gotoAndStop('stand');
+      }
     }
   }
 
@@ -310,31 +325,6 @@ export class PropEntity {
       this.mc.y = this.y - this.z;
       this.mc.cx = this.flashTimer > 0 ? [1, 1, 1, 1, 120, 120, 120, 0] : null;
       this.mc.render(ctx);
-    }
-    if (this.type === 'propane') {
-      ctx.save();
-      ctx.fillStyle = '#ff3b30';
-      ctx.strokeStyle = '#111';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(this.x - 14, this.y - this.z - 42, 28, 38, 6);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#ffd60a';
-      ctx.font = 'bold 10px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('TNT', this.x, this.y - this.z - 19);
-      ctx.restore();
-    } else if (this.type === 'bball' || this.type === 'soccerball') {
-      ctx.save();
-      ctx.fillStyle = this.type === 'bball' ? '#f97316' : '#f8fafc';
-      ctx.strokeStyle = '#111';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y - this.z - 14, 14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
     }
   }
 }
