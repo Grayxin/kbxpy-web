@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狂扁小朋友 · By Gray</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>狂扁小朋友 · Dad 'n Me</h1>
+        <span class="badge">By Gray · 原生 HTML5</span>
+      </div>
+      <div class="toolbar">
+        <button id="btn-restart" class="primary">开始 / 重玩</button>
+        <button id="btn-pause">暂停</button>
+        <button id="btn-mute">静音</button>
+        <button id="btn-fullscreen">全屏</button>
+      </div>
+    </header>
+
+    <main id="stage-wrap" class="stage-wrap">
+      <canvas id="game-canvas" width="640" height="480" tabindex="0"></canvas>
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div id="loading-text">正在加载游戏资源...</div>
+      </div>
+    </main>
+
+    <section class="controls-panel">
+      <div class="ctrl-item">
+        <div class="ctrl-title">基础移动与疾跑</div>
+        <div class="ctrl-desc"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动，双击 <kbd>←</kbd>/<kbd>→</kbd> 或按住 <kbd>Shift</kbd> 疾跑冲刺</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-title">爽快连招系统</div>
+        <div class="ctrl-desc"><kbd>A</kbd>/<kbd>J</kbd> 轻拳四连 · <kbd>S</kbd>/<kbd>K</kbd> 重拳三连 · <kbd>A</kbd><kbd>A</kbd><kbd>S</kbd> 上勾拳挑空追打</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-title">抓举与道具互动</div>
+        <div class="ctrl-desc">靠近敌人/煤气罐/篮球按 <kbd>D</kbd> 或 <kbd>Space</kbd> 抓起，再按 <kbd>A</kbd> 暴揍或 <kbd>S</kbd> 扔飞</div>
+      </div>
+      <div class="ctrl-item">
+        <div class="ctrl-title">旋风拳与狂暴模式</div>
+        <div class="ctrl-desc">同时按 <kbd>A</kbd>+<kbd>S</kbd> 旋风大风车 · 连击攒满 RAGE 自动爆发狂暴电吉他模式！</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
