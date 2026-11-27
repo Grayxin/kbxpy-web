@@ -18,9 +18,10 @@
 ```text
 .
 ├── 狂扁小朋友.swf              # 原始 SWF 文件（仅作为资源提取源，运行时不加载）
-├── 启动Web版.bat               # Windows 一键启动脚本（启动本地 HTTP 服务并打开浏览器）
+├── 启动Web版.bat               # Windows 一键启动脚本（纯 ASCII + CRLF，支持 Python / PowerShell 零依赖自动降级）
 ├── tools/
-│   └── extract_swf.py          # SWF 反编译资源提取脚本（导出矢量、位图、音频、精灵与 ActionStop）
+│   ├── extract_swf.py          # SWF 反编译资源提取脚本（导出矢量、位图、音频、精灵与 ActionStop）
+│   └── serve.ps1               # Windows 自带 PowerShell 零依赖静态 HTTP 服务器（兜底免装 Python）
 └── web-game/                   # 原生 Web 游戏根目录
     ├── index.html              # 主页面外壳、工具栏与招式提示（署名 By Gray）
     ├── css/style.css           # 街机风 UI 样式

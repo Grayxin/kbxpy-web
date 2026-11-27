@@ -16,8 +16,8 @@
 
 ## 快速开始
 
-### 方式一：Windows 一键启动（推荐）
-直接双击项目根目录下的 `启动Web版.bat`，脚本会自动启动本地 HTTP 服务并在默认浏览器中打开 `http://localhost:8765`。
+### 方式一：Windows 一键启动（推荐，免装 Python）
+直接双击项目根目录下的 `启动Web版.bat`，脚本会自动优先使用 Python，若本机未安装 Python 则自动回退到 Windows 自带 PowerShell（`tools/serve.ps1`）零依赖启动本地 HTTP 服务，并自动在默认浏览器中打开 `http://127.0.0.1:8765/`。
 
 ### 方式二：命令行启动
 确保本机已安装 Python 3（或任意静态文件服务器），在项目根目录运行：
